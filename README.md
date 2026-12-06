@@ -12,10 +12,10 @@ An end-to-end analytics engineering project transforming 100,000+ Brazilian e-co
 
 ```mermaid
 flowchart LR
-    A[(Raw CSVs / DuckDB<br/>9 Source Tables)] --> B[Staging Layer<br/>9 Views<br/>Type casting, trimming, renaming]
-    B --> C[Intermediate Layer<br/>3 Views<br/>Payment rollups & item enrichment]
-    C --> D[Marts Layer<br/>Star Schema Tables<br/>dim_customers, dim_products, dim_dates<br/>fct_orders, fct_order_items (incremental)<br/>mart_monthly_performance]
-    D --> E[Quality & Docs<br/>33 Data Tests + Source Freshness<br/>GitHub Actions CI & GitHub Pages]
+    A[("Raw CSVs / DuckDB<br/>9 Source Tables")] --> B["Staging Layer<br/>9 Views<br/>Type casting, trimming, renaming"]
+    B --> C["Intermediate Layer<br/>3 Views<br/>Payment rollups & item enrichment"]
+    C --> D["Marts Layer<br/>Star Schema Tables<br/>dim_customers, dim_products, dim_dates<br/>fct_orders, fct_order_items (incremental)<br/>mart_monthly_performance"]
+    D --> E["Quality & Docs<br/>33 Data Tests + Source Freshness<br/>GitHub Actions CI & GitHub Pages"]
 ```
 
 ---
