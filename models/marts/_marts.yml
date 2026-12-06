@@ -36,6 +36,19 @@ models:
         tests:
           - unique
           - not_null
+      - name: order_status
+        description: Lifecycle status of the order.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['delivered', 'shipped', 'canceled', 'unavailable', 'invoiced', 'processing', 'created', 'approved']
+      - name: primary_payment_type
+        description: Primary payment method used for the order.
+        tests:
+          - accepted_values:
+              arguments:
+              values: ['credit_card', 'boleto', 'voucher', 'debit_card', 'not_defined']
       - name: customer_unique_id
         description: Foreign key to dim_customers.
         tests:
