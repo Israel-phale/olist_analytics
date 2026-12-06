@@ -1,0 +1,79 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: Customer dimension table deduplicated by customer_unique_id with lifetime metrics.
+    columns:
+      - name: customer_unique_id
+        description: Unique persistent customer identifier across orders.
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_products
+    description: Product catalog dimension with English category translations and physical attributes.
+    columns:
+      - name: product_id
+        description: Unique product identifier.
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_dates
+    description: Calendar date dimension covering 2016 through 2018.
+    columns:
+      - name: date_day
+        description: Calendar date primary key.
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_orders
+    description: Order-level fact table combining lifecycle timestamps, financials, and reviews.
+    columns:
+      - name: order_id
+        description: Unique order identifier.
+        tests:
+          - unique
+          - not_null
+      - name: customer_unique_id
+        description: Foreign key to dim_customers.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_unique_id
+      - name: purchase_date
+        description: Foreign key to dim_dates.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_dates')
+                field: date_day
+
+  - name: fct_order_items
+    description: Line-item fact table capturing product-level revenue and freight.
+    columns:
+      - name: order_id
+        description: Foreign key to fct_orders.
+        tests:
+          - not_null
+      - name: product_id
+        description: Foreign key to dim_products.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_id
+
+  - name: mart_monthly_performance
+    description: Monthly executive KPI summary of revenue, order volume, delivery speed, and review ratings.
+    columns:
+      - name: year_month
+        description: Year and month formatted as YYYY-MM.
+        tests:
+          - unique
+          - not_null

@@ -1,0 +1,73 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Raw Olist Brazilian e-commerce tables loaded into DuckDB.
+    tables:
+      - name: orders
+        description: Core order lifecycle records.
+        loaded_at_field: "cast(order_purchase_timestamp as timestamp)"
+        freshness:
+          warn_after: {count: 3650, period: day}
+        columns:
+          - name: order_id
+            tests:
+              - unique
+              - not_null
+
+      - name: order_items
+        description: Line items purchased within each order.
+        columns:
+          - name: order_id
+            tests:
+              - not_null
+
+      - name: order_payments
+        description: Payment transactions per order.
+        columns:
+          - name: order_id
+            tests:
+              - not_null
+
+      - name: order_reviews
+        description: Customer satisfaction reviews per order.
+        columns:
+          - name: review_id
+            tests:
+              - not_null
+
+      - name: customers
+        description: Customer records with order-specific customer_id and persistent customer_unique_id.
+        columns:
+          - name: customer_id
+            tests:
+              - unique
+              - not_null
+
+      - name: products
+        description: Product catalog metadata and physical dimensions.
+        columns:
+          - name: product_id
+            tests:
+              - unique
+              - not_null
+
+      - name: sellers
+        description: Marketplace seller records and locations.
+        columns:
+          - name: seller_id
+            tests:
+              - unique
+              - not_null
+
+      - name: geolocation
+        description: Brazilian zip code prefix coordinates.
+
+      - name: product_category_name_translation
+        description: Portuguese to English product category mapping.
+        columns:
+          - name: product_category_name
+            tests:
+              - unique
+              - not_null
