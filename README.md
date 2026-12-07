@@ -1,6 +1,6 @@
 # Olist E-Commerce Analytics Engineering Pipeline (dbt + DuckDB)
 
-[![dbt CI](https://github.com)](https://github.com)
+[![dbt CI](https://github.com/Israel-phale/olist_analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/Israel-phale/olist_analytics/actions/workflows/ci.yml)
 
 An end-to-end analytics engineering project transforming 100,000+ Brazilian e-commerce orders from the **Olist dataset** into a tested, documented **Star Schema** using **dbt Core** and **DuckDB**, complete with incremental modeling and automated CI/CD via **GitHub Actions**.
 
