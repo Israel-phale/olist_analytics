@@ -6,6 +6,10 @@ An end-to-end analytics engineering project transforming 100,000+ Brazilian e-co
 
 🔗 **Live Interactive dbt Docs & Lineage Graph:** [View Hosted Documentation](https://github.io)
 
+## 🤖 Available as an AI Agent Skill
+Want to run this 3-layer star-schema pipeline (`staging` → `intermediate` → `marts`) on your own custom e-commerce CSV exports using an AI agent?
+
+👉 **[Get the E-Commerce dbt & DuckDB Warehouse Skill on Agensi](https://www.agensi.io/skills/e-commerce-dbt-duckdb-warehouse)**
 ---
 
 ## Architecture
